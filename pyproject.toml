@@ -1,0 +1,29 @@
+[project]
+name = "suricata-mcp"
+version = "0.1.0"
+description = "MCP service for validating Suricata rules against pcap files"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.0.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+[project.scripts]
+suricata-mcp = "suricata_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/suricata_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/suricata_mcp"]
